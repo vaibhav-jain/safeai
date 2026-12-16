@@ -1,26 +1,26 @@
 """API package for Event Seating Reservation System."""
 
+from .error_handlers import setup_exception_handlers
 from .exceptions import (
-    SeatNotFoundError,
+    DatabaseError,
     HoldExpiredError,
     InvalidUserError,
-    DatabaseError,
+    SeatNotFoundError,
     ValidationError,
 )
-from .error_handlers import setup_exception_handlers
 
 # Import models for backwards compatibility
 from .models import (
-    SeatHoldRequest,
-    SeatHoldResponse,
+    ErrorResponse,
+    SeatAvailableResponse,
     SeatConfirmRequest,
     SeatConfirmResponse,
-    SeatAvailableResponse,
-    SeatStatusResponse,
-    ErrorResponse,
-    ValidationError as ModelValidationError,
+    SeatHoldRequest,
+    SeatHoldResponse,
     SeatStatsResponse,
+    SeatStatusResponse,
 )
+from .models import ValidationError as ModelValidationError
 
 __all__ = [
     # Models

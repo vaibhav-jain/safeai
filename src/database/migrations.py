@@ -4,10 +4,9 @@ Database migrations for the Event Seating Reservation System.
 Creates the seats table with required indexes and seeds 500 seats.
 """
 
-import sqlite3
 import asyncio
 from datetime import datetime
-from typing import Optional
+
 import aiosqlite
 
 # SQL schema for the seats table
@@ -108,9 +107,9 @@ async def run_migrations(db_path: str = "data/data.db") -> dict:
 async def ensure_database_initialized(db_path: str = "data/data.db") -> bool:
     """
     Ensure the database exists and is initialized.
-    
+
     Creates the database, tables, indexes, and seeds seats if not already done.
-    
+
     Returns True if initialization was performed, False if already initialized.
     """
     # Check if database exists and has seats
@@ -120,7 +119,7 @@ async def ensure_database_initialized(db_path: str = "data/data.db") -> bool:
             return False  # Already initialized
     except Exception:
         pass  # Database doesn't exist yet
-    
+
     # Run migrations
     await run_migrations(db_path)
     return True
@@ -176,9 +175,8 @@ async def get_migration_status(db_path: str = "data/data.db") -> dict:
 
 def main(db_path: str = "data/data.db") -> None:
     """CLI entry point for running migrations."""
-    import asyncio
 
-    print(f"Event Seating Reservation System - Database Migration")
+    print("Event Seating Reservation System - Database Migration")
     print(f"DB Path: {db_path}")
     print("-" * 50)
 

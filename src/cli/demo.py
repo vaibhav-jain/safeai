@@ -19,13 +19,11 @@ Commands:
 
 import argparse
 import asyncio
-import sys
-from typing import Optional
-
 import os
+import sys
 
 from src.business.seat_manager import SeatManager
-from src.database.connection import close_pool, get_pool, init_pool
+from src.database.connection import init_pool
 from src.services.expiry_service import ExpiryService
 
 
@@ -75,8 +73,9 @@ async def cmd_hold(user_id: str) -> int:
         Exit code (0 for success, 1 for error)
     """
     try:
-        import aiosqlite
         from datetime import datetime, timedelta
+
+        import aiosqlite
 
         # Get database path from environment or use default
         db_path = os.environ.get("DATABASE_PATH", "data/data.db")
@@ -159,8 +158,9 @@ async def cmd_confirm(hold_id: str, user_id: str) -> int:
         Exit code (0 for success, 1 for error)
     """
     try:
-        import aiosqlite
         from datetime import datetime
+
+        import aiosqlite
 
         # Get database path from environment or use default
         db_path = os.environ.get("DATABASE_PATH", "data/data.db")
@@ -169,7 +169,7 @@ async def cmd_confirm(hold_id: str, user_id: str) -> int:
             # Parse seat_id from hold_id
             try:
                 seat_id = int(hold_id.split("_")[1])
-            except (IndexError, ValueError) as e:
+            except (IndexError, ValueError):
                 print_error("Invalid hold ID format")
                 return 1
 

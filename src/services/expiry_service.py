@@ -6,7 +6,7 @@ time are released back to the available pool.
 """
 
 import logging
-from datetime import datetime, timedelta
+from datetime import datetime
 from typing import Optional
 
 from src.database.connection import get_connection

@@ -1,20 +1,22 @@
 """Error handlers for the API."""
 
 from fastapi import FastAPI, Request
-from fastapi.responses import JSONResponse
 from fastapi.exceptions import RequestValidationError
+from fastapi.responses import JSONResponse
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
 from .exceptions import (
-    SeatNotFoundError,
+    DatabaseError,
     HoldExpiredError,
     InvalidUserError,
-    DatabaseError,
+    SeatNotFoundError,
     ValidationError,
 )
 
 
-async def http_exception_handler(request: Request, exc: StarletteHTTPException) -> JSONResponse:
+async def http_exception_handler(
+    request: Request, exc: StarletteHTTPException
+) -> JSONResponse:
     """Handle HTTP exceptions."""
     return JSONResponse(
         status_code=exc.status_code,
@@ -26,7 +28,9 @@ async def http_exception_handler(request: Request, exc: StarletteHTTPException) 
     )
 
 
-async def validation_exception_handler(request: Request, exc: RequestValidationError) -> JSONResponse:
+async def validation_exception_handler(
+    request: Request, exc: RequestValidationError
+) -> JSONResponse:
     """Handle validation errors."""
     return JSONResponse(
         status_code=422,
@@ -39,7 +43,9 @@ async def validation_exception_handler(request: Request, exc: RequestValidationE
     )
 
 
-async def database_exception_handler(request: Request, exc: DatabaseError) -> JSONResponse:
+async def database_exception_handler(
+    request: Request, exc: DatabaseError
+) -> JSONResponse:
     """Handle database exceptions."""
     return JSONResponse(
         status_code=exc.status_code,

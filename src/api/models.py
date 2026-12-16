@@ -52,7 +52,7 @@ class SeatHoldRequest(BaseModel):
         """Validate user_id format."""
         if not USER_ID_PATTERN.match(v):
             raise ValueError(
-                f"Invalid user_id format. Must be 3-32 characters of a-zA-Z0-9_-"
+                "Invalid user_id format. Must be 3-32 characters of a-zA-Z0-9_-"
             )
         return v
 
@@ -79,7 +79,7 @@ class SeatConfirmRequest(BaseModel):
         """Validate hold_id format."""
         if not HOLD_ID_PATTERN.match(v):
             raise ValueError(
-                f"Invalid hold_id format. Expected format: 'hold_<seat_id>_<timestamp>'"
+                "Invalid hold_id format. Expected format: 'hold_<seat_id>_<timestamp>'"
             )
         return v
 
@@ -89,7 +89,7 @@ class SeatConfirmRequest(BaseModel):
         """Validate user_id format."""
         if not USER_ID_PATTERN.match(v):
             raise ValueError(
-                f"Invalid user_id format. Must be 3-32 characters of a-zA-Z0-9_-"
+                "Invalid user_id format. Must be 3-32 characters of a-zA-Z0-9_-"
             )
         return v
 

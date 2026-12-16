@@ -318,26 +318,28 @@ curl http://localhost:8000/seats/stats
 import asyncio
 import aiohttp
 
+
 async def hold_seat(session, user_id):
     async with session.post(
-        "http://localhost:8000/seats/hold",
-        json={"user_id": user_id}
+        "http://localhost:8000/seats/hold", json={"user_id": user_id}
     ) as resp:
         return await resp.json()
+
 
 async def main():
     async with aiohttp.ClientSession() as session:
         # 50 users trying to hold seats simultaneously
         tasks = [hold_seat(session, f"user_{i}") for i in range(50)]
         results = await asyncio.gather(*tasks)
-        
-        successful = sum(1 for r in results if r['success'])
+
+        successful = sum(1 for r in results if r["success"])
         print(f"Successful holds: {successful}/50")
-        
+
         # Check final statistics
         async with session.get("http://localhost:8000/seats/stats") as resp:
             stats = await resp.json()
             print(f"Final stats: {stats}")
+
 
 asyncio.run(main())
 ```

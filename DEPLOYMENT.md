@@ -472,7 +472,7 @@ async def metrics():
         "held_seats": stats["held"],
         "confirmed_seats": stats["confirmed"],
         "error_rate": get_error_rate(),
-        "response_times": get_response_times()
+        "response_times": get_response_times(),
     }
 ```
 

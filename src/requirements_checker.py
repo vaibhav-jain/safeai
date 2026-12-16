@@ -6,14 +6,12 @@ This module maps each requirement to test files and verifies that
 all requirements are properly tested and satisfied.
 """
 
-import asyncio
 import os
 import re
 import sys
-from collections import defaultdict
 from dataclasses import dataclass
-from typing import Dict, List, Set, Tuple
 from pathlib import Path
+from typing import List, Tuple
 
 import pytest
 

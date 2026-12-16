@@ -183,15 +183,18 @@ async def test_hold_available_seat_success():
     """Successfully hold a seat with valid user."""
     # Tests: Valid hold creation, correct state transition
 
+
 @pytest.mark.asyncio
 async def test_hold_available_seat_no_seats():
     """Attempt to hold when no seats available."""
     # Tests: Error handling, no seats scenario
 
+
 @pytest.mark.asyncio
 async def test_confirm_hold_expired():
     """Attempt to confirm expired hold."""
     # Tests: Expiration logic, error handling
+
 
 @pytest.mark.asyncio
 async def test_hold_and_confirm_workflow():
@@ -275,14 +278,11 @@ async def test_hold_and_confirm_workflow():
 async def test_concurrent_hold_stress_test():
     """Test 50 concurrent seat hold requests."""
     async with aiohttp.ClientSession() as session:
-        tasks = [
-            hold_seat(session, f"user_{i}")
-            for i in range(50)
-        ]
+        tasks = [hold_seat(session, f"user_{i}") for i in range(50)]
         results = await asyncio.gather(*tasks)
-        
+
         # Verify no double bookings
-        assert len(set(r['seat_id'] for r in results)) == len(results)
+        assert len(set(r["seat_id"] for r in results)) == len(results)
 ```
 
 ---
@@ -371,14 +371,14 @@ pytest -vvv  # Maximum verbosity
 @pytest.fixture
 async def test_db():
     """Create temporary database for testing."""
-    with tempfile.NamedTemporaryFile(suffix='.db', delete=False) as f:
+    with tempfile.NamedTemporaryFile(suffix=".db", delete=False) as f:
         db_path = f.name
-    
+
     # Initialize with 500 seats
     await initialize_database(db_path)
-    
+
     yield db_path
-    
+
     # Cleanup
     os.unlink(db_path)
 ```

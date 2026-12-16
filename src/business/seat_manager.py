@@ -6,7 +6,6 @@ including queries for available seats, seat status, hold operations,
 and seat confirmations with 5-minute expiry.
 """
 
-import hashlib
 import logging
 from dataclasses import dataclass
 from datetime import datetime, timedelta
@@ -232,7 +231,7 @@ class SeatManager:
                 # Parse seat_id from hold_id
                 try:
                     seat_id = int(hold_id.split("_")[1])
-                except (IndexError, ValueError) as e:
+                except (IndexError, ValueError):
                     logger.warning(f"Invalid hold_id format: {hold_id}")
                     return HoldConfirmation(
                         success=False,

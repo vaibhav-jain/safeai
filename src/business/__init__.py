@@ -1,9 +1,9 @@
 """Business layer for the Event Seating Reservation System."""
 
 from .seat_manager import (
-    SeatManager,
-    SeatHold,
     HoldConfirmation,
+    SeatHold,
+    SeatManager,
 )
 
 __all__ = [

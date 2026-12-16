@@ -18,27 +18,19 @@ from typing import Optional
 
 from fastapi import FastAPI
 
-from src.business.seat_manager import HoldConfirmation, SeatManager
-from src.database.connection import close_pool, get_pool, init_pool
-from src.services.expiry_service import ExpiryService
+from src.api.error_handlers import setup_exception_handlers
 
 # Import our custom models and exception handlers
 from src.api.models import (
-    SeatHoldRequest,
-    SeatHoldResponse,
+    SeatAvailableResponse,
     SeatConfirmRequest,
     SeatConfirmResponse,
-    SeatAvailableResponse,
-    SeatStatusResponse,
-    ErrorResponse,
+    SeatHoldRequest,
+    SeatHoldResponse,
 )
-from src.api.exceptions import (
-    SeatNotFoundError,
-    HoldExpiredError,
-    InvalidUserError,
-    DatabaseError,
-)
-from src.api.error_handlers import setup_exception_handlers
+from src.business.seat_manager import HoldConfirmation, SeatManager
+from src.database.connection import close_pool, init_pool
+from src.services.expiry_service import ExpiryService
 
 logger = logging.getLogger(__name__)
 
@@ -64,14 +56,15 @@ async def lifespan(app: FastAPI):
     # Initialize database connection pool
     db_path = os.environ.get("DATABASE_PATH", "data/data.db")
     logger.info(f"Database path from env: {os.environ.get('DATABASE_PATH', 'NOT SET')}")
-    
+
     # Ensure database is initialized before creating pool
     from src.database.migrations import ensure_database_initialized
+
     if await ensure_database_initialized(db_path):
         logger.info("Database initialized")
     else:
         logger.info("Database already initialized")
-    
+
     pool = await init_pool(database=db_path, pool_size=5, timeout=30.0)
     logger.info(f"Database connection pool initialized for {db_path}")
 

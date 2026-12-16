@@ -285,7 +285,7 @@ async with self.pool.get_transaction() as conn:
         FOR UPDATE  -- SQLite handles this within write transaction
         """
     )
-    
+
     # Update within the same transaction
     await conn.execute(
         """
@@ -293,7 +293,7 @@ async with self.pool.get_transaction() as conn:
         SET status = 'held', user_id = ?, hold_expires_at = ?
         WHERE id = ?
         """,
-        (user_id, new_expiry, seat_id)
+        (user_id, new_expiry, seat_id),
     )
 ```
 
@@ -319,7 +319,7 @@ async def execute_with_retry(self, query, params=None, max_retries=3):
                 return
         except DatabaseError as e:
             if "database is locked" in str(e) and attempt < max_retries - 1:
-                delay = (2 ** attempt) * 0.1  # Exponential backoff
+                delay = (2**attempt) * 0.1  # Exponential backoff
                 await asyncio.sleep(delay)
             else:
                 raise
@@ -357,14 +357,14 @@ SeatHoldResponse = {
     "success": bool,
     "hold": Optional[SeatHold],
     "error": Optional[str],
-    "available_seats_count": Optional[int]
+    "available_seats_count": Optional[int],
 }
 
 SeatConfirmResponse = {
     "success": bool,
     "hold": Optional[SeatHold],
     "error": Optional[str],
-    "available_seats_count": Optional[int]
+    "available_seats_count": Optional[int],
 }
 ```
 
