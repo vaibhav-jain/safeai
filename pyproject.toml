@@ -1,0 +1,109 @@
+[project]
+name = "safeai"
+version = "0.1.0"
+description = "SafeAI - Event Seating Reservation System"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi>=0.115.0",
+    "uvicorn[standard]>=0.34.0",
+    "aiosqlite>=0.20.0",
+    "pydantic>=2.10.0",
+    "hypothesis>=6.116.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+    "pytest-cov>=6.0.0",
+    "black>=24.0.0",
+    "ruff>=0.9.0",
+    "mypy>=1.11.0",
+    "pre-commit>=3.0.0",
+]
+
+[tool.uv]
+dev-dependencies = [
+    "pytest>=9.2.0",
+    "pytest-cov>=7.1.0",
+    "black>=26.12.0",
+    "ruff>=0.17.7",
+    "mypy>=2.4.1",
+    "pre-commit>=4.7.0",
+]
+
+[tool.black]
+line-length = 88
+target-version = ['py311']
+include = '\.pyi?$'
+exclude = '''
+/(
+    \.git
+  | \.hypothesis
+  | \.pytest_cache
+  | __pycache__
+  | .*\.dist-info
+  | aiosqlite
+)/
+'''
+
+[tool.ruff]
+line-length = 88
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B"]
+ignore = ["E501"]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+skip-magic-trailing-comma = false
+line-ending = "auto"
+
+[tool.mypy]
+python_version = "3.11"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = true
+disallow_incomplete_defs = true
+disallow_untyped_decorators = false
+no_implicit_optional = true
+warn_redundant_casts = true
+warn_unused_ignores = true
+warn_no_return = true
+strict_equality = true
+strict_optional = true
+no_implicit_reexport = true
+strict_concatenate = true
+warn_unused_decorators = true
+follow_imports = "silent"
+
+[[tool.mypy.overrides]]
+module = "aiosqlite.*"
+ignore_missing_imports = true
+follow_imports = "silent"
+
+[[tool.mypy.overrides]]
+module = "fastapi.*"
+ignore_missing_imports = true
+follow_imports = "silent"
+
+[[tool.mypy.overrides]]
+module = "pydantic.*"
+ignore_missing_imports = true
+follow_imports = "silent"
+
+[[tool.mypy.overrides]]
+module = "pytest.*"
+ignore_missing_imports = true
+follow_imports = "silent"
+
+[[tool.mypy.overrides]]
+module = "tests.*"
+check_untyped_defs = false
+follow_imports = "silent"
+
+[[tool.mypy.overrides]]
+module = "*"
+ignore_missing_imports = true

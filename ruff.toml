@@ -1,0 +1,18 @@
+# Ruff configuration for Event Seating Reservation System
+# This file is an alternative to pyproject.toml for Ruff configuration
+
+line-length = 88
+target-version = "py311"
+
+[lint]
+select = ["E", "F", "I", "B"]
+ignore = []
+
+[lint.flake8-pytest-style]
+fixture-parentheses = false
+
+[format]
+quote-style = "double"
+indent-style = "space"
+skip-magic-trailing-comma = false
+line-ending = "auto"

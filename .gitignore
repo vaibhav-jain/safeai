@@ -1,0 +1,35 @@
+.kiro
+.DS_Store
+schema.py
+
+# Virtual environments
+.venv
+venv
+env
+.env
+
+# uv cache
+.uv
+
+# Database files (local development)
+data/data.db
+tests/data/data.db
+*.db
+*.db-wal
+*.db-shm
+
+# Python cache
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.pyi
+
+# Test and linting caches
+.hypothesis/
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+
+# Database files
+data.db

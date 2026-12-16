@@ -1,0 +1,13 @@
+line-length = 88
+target-version = ['py311']
+include = '\.pyi?$'
+exclude = '''
+/(
+    \.git
+  | \.hypothesis
+  | \.pytest_cache
+  | __pycache__
+  | .*\.dist-info
+  | aiosqlite
+)/
+'''
